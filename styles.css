@@ -742,7 +742,6 @@ footer a:hover { color: var(--red); }
   .contact-bar-call { background: var(--red); }
   .contact-bar-wa { background: #1f8f4e; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-  .consent-banner { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 
 /* ── COOKIES ── */
@@ -752,3 +751,10 @@ footer a:hover { color: var(--red); }
 .consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .consent-actions button { min-height: 40px; padding: 0 18px; border-radius: 4px; border: 1px solid var(--black); font-family: 'Inter', sans-serif; font-size: 0.9rem; cursor: pointer; background: var(--white); color: var(--black); }
 #consent-accept { background: var(--black); color: var(--white); }
+
+/* Κινητό: το μπάνερ cookies κάθεται ΠΑΝΩ από τη μπάρα Κλήση/WhatsApp, δεν την κρύβει */
+@media (max-width: 768px) {
+  .consent-banner { bottom: calc(72px + env(safe-area-inset-bottom)); left: 8px; right: 8px; padding: 10px 12px; font-size: 0.8rem; }
+  .consent-banner p { margin: 0 0 8px; }
+  .consent-actions button { min-height: 36px; padding: 0 14px; }
+}
