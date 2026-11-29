@@ -739,7 +739,7 @@ footer a:hover { color: var(--red); }
   .contact-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--black); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.25); }
   .contact-bar-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 4px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none; }
   .contact-bar-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .contact-bar-call { background: var(--red); border: 1px solid var(--red); }
+  .contact-bar-call { background: #1f8f4e; border: 1px solid #1f8f4e; }
   .contact-bar-wa { background: transparent; border: 1px solid var(--white); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
@@ -750,7 +750,7 @@ footer a:hover { color: var(--red); }
 .consent-banner p { margin: 0; flex: 1; }
 .consent-actions { display: flex; gap: 4px; flex-shrink: 0; }
 .consent-actions button { min-height: 32px; padding: 0 10px; border-radius: 3px; background: transparent; color: var(--white); border: 1px solid #555; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
-#consent-accept { color: var(--white); border: 1px solid var(--red); }
+#consent-accept { color: var(--white); border: 1px solid #1f8f4e; }
 
 /* Κινητό: λεπτή λωρίδα ακριβώς πάνω από τη μπάρα Κλήση/WhatsApp – δεν την κρύβει */
 @media (max-width: 768px) {
