@@ -756,3 +756,8 @@ footer a:hover { color: var(--red); }
 @media (max-width: 768px) {
   .consent-banner { left: 0; right: 0; max-width: none; border-radius: 0; border: 0; border-bottom: 1px solid #333; box-shadow: none; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 6px 8px 6px 12px; }
 }
+
+/* Κινητό: η αρχική οθόνη τελειώνει πάνω από τη μπάρα Κλήση/WhatsApp, ώστε το βελάκι να φαίνεται */
+@media (max-width: 768px) {
+  .hero { height: calc(100vh - 64px); height: calc(100svh - 64px - env(safe-area-inset-bottom)); }
+}
