@@ -739,22 +739,20 @@ footer a:hover { color: var(--red); }
   .contact-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--black); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.25); }
   .contact-bar-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 4px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none; }
   .contact-bar-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .contact-bar-call { background: var(--red); }
-  .contact-bar-wa { background: #1f8f4e; }
+  .contact-bar-call { background: var(--red); border: 1px solid var(--red); }
+  .contact-bar-wa { background: transparent; border: 1px solid var(--white); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 
-/* ── COOKIES ── */
-.consent-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 210; max-width: 520px; margin: 0 auto; background: var(--white); color: var(--black); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 0.9rem; line-height: 1.5; }
+/* ── COOKIES (διακριτικό) ── */
+.consent-banner { position: fixed; right: 16px; bottom: 16px; z-index: 210; max-width: 440px; display: flex; align-items: center; gap: 12px; background: var(--black); color: #ddd; border: 1px solid #333; border-radius: 4px; padding: 8px 10px 8px 14px; font-family: 'Inter', sans-serif; font-size: 0.75rem; line-height: 1.35; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 .consent-banner[hidden] { display: none; }
-.consent-banner p { margin: 0 0 10px; }
-.consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.consent-actions button { min-height: 40px; padding: 0 18px; border-radius: 4px; border: 1px solid var(--black); font-family: 'Inter', sans-serif; font-size: 0.9rem; cursor: pointer; background: var(--white); color: var(--black); }
-#consent-accept { background: var(--black); color: var(--white); }
+.consent-banner p { margin: 0; flex: 1; }
+.consent-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.consent-actions button { min-height: 32px; padding: 0 10px; border-radius: 3px; background: transparent; color: var(--white); border: 1px solid #555; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+#consent-accept { color: var(--white); border: 1px solid var(--red); }
 
-/* Κινητό: το μπάνερ cookies κάθεται ΠΑΝΩ από τη μπάρα Κλήση/WhatsApp, δεν την κρύβει */
+/* Κινητό: λεπτή λωρίδα ακριβώς πάνω από τη μπάρα Κλήση/WhatsApp – δεν την κρύβει */
 @media (max-width: 768px) {
-  .consent-banner { bottom: calc(72px + env(safe-area-inset-bottom)); left: 8px; right: 8px; padding: 10px 12px; font-size: 0.8rem; }
-  .consent-banner p { margin: 0 0 8px; }
-  .consent-actions button { min-height: 36px; padding: 0 14px; }
+  .consent-banner { left: 0; right: 0; max-width: none; border-radius: 0; border: 0; border-bottom: 1px solid #333; box-shadow: none; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 6px 8px 6px 12px; }
 }

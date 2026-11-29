@@ -106,7 +106,7 @@ const i18nEn = {
   faq_q8: 'Do you speak English?',
   faq_a8: 'Yes. We speak Greek and English and welcome many clients visiting Thessaloniki from abroad.',
   bar_call: 'Call',
-  consent_text: 'We use Google cookies to measure how many people find us through our ads.',
+  consent_text: 'We use Google cookies for ad measurement.',
   consent_no: 'No',
   consent_yes: 'Accept'
 };
