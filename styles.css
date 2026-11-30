@@ -842,3 +842,10 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 @media (max-width: 768px) {
   .about { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px - env(safe-area-inset-bottom)); }
 }
+
+/* ── ABOUT: βελάκι προς τα κάτω όπως στην πρώτη οθόνη (30/11) ── */
+.about { position: relative; }
+.about .hero-arrow { bottom: 12px; }
+@media (max-width: 768px) {
+  .about { padding-top: 56px; padding-bottom: 56px; }
+}
