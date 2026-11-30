@@ -823,3 +823,11 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 
 /* ── HERO: σκούρο γκρι gradient πάνω → άσπρο κάτω (επιλογή Γ, 30/11) ── */
 .hero { background: linear-gradient(180deg, #141414 0%, #1b1b1b 14%, #383838 25%, #787878 36%, #c2c2c2 46%, #f2f2f2 54%, #fff 60%); }
+
+/* ── ABOUT (κινητό): πιο σφιχτό κείμενο ώστε το Google badge να φαίνεται πάνω από τη μπάρα Κλήση/WhatsApp (30/11) ── */
+@media (max-width: 768px) {
+  .about { padding: 64px 22px 40px; }
+  .about h2 { margin-bottom: 14px; }
+  .about p { font-size: 1.15rem; line-height: 1.6; }
+  .about-reviews { margin-top: 20px; }
+}
