@@ -831,3 +831,7 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
   .about p { font-size: 1.15rem; line-height: 1.6; }
   .about-reviews { margin-top: 20px; }
 }
+
+/* ── ABOUT: πρώτη πρόταση σε δική της παράγραφο, «Black Mask Tattoo Studio» σε μία γραμμή (30/11) ── */
+.about-lead { display: block; margin-bottom: 0.6em; }
+.about p strong { white-space: nowrap; }
