@@ -83,7 +83,7 @@
   }
   </script>
   <script src="track.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -256,6 +256,9 @@
     <span>© Black Mask Tattoo Studio · Αμπελοκήπων 21, Περαία Θεσσαλονίκης 570 19</span>
   </footer>
 
+  <!-- ΠΙΣΩ ΣΤΗΝ ΑΡΧΗ -->
+  <a href="#" class="to-top" id="to-top" aria-label="Επιστροφή στην αρχή" hidden><img src="logo.png?v=2" alt="" width="48" height="50" /></a>
+
   <!-- ΚΟΥΜΠΙΑ ΕΠΑΦΗΣ (κινητό) -->
   <div class="contact-bar" role="navigation" aria-label="Επικοινωνία">
     <a href="tel:+306981647973" class="contact-bar-btn contact-bar-call">
@@ -278,5 +281,14 @@
   </div>
 
   <script src="script.js?v=21"></script>
+  <script>
+  (function () {
+    var b = document.getElementById('to-top'), h = document.querySelector('.hero');
+    if (!b) return;
+    function upd() { b.hidden = window.scrollY < (h ? h.offsetHeight * 0.8 : 600); }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+    b.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  })();
+  </script>
 </body>
 </html>

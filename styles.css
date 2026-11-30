@@ -870,3 +870,11 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
   .merch-title { font-size: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .merch-card img { transition: none; } .merch-card:hover img { transform: none; } }
+
+/* ── Κουμπί «πίσω στην αρχή» με το λογότυπο (01/12) ── */
+.to-top { position: fixed; right: 20px; bottom: 24px; z-index: 190; width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; }
+.to-top[hidden] { display: none; }
+.to-top img { width: 46px; height: 46px; object-fit: contain; display: block; }
+@media (max-width: 768px) {
+  .to-top { right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
