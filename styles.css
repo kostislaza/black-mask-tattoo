@@ -801,10 +801,16 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 .sp-btn-call { background: #1f8f4e; color: var(--white); }
 .sp-btn-wa { border: 1px solid var(--black); color: var(--black); }
 .sp-addr { font-size: 0.78rem !important; color: var(--dim) !important; }
-.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,0.97); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.lb-close { position: absolute; top: 10px; right: 14px; background: none; border: 0; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
+.lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 2; background: none; border: 0; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 64px; border: 0; border-radius: 4px; background: rgba(0,0,0,0.45); color: #fff; font-size: 2.6rem; line-height: 1; cursor: pointer; }
+.lb-nav:hover { background: rgba(0,0,0,0.7); }
+.lb-prev { left: 8px; }
+.lb-next { right: 8px; }
+.lb-count { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.8); font-size: 0.8rem; letter-spacing: 2px; }
+.lightbox img { cursor: pointer; }
 @media (max-width: 768px) {
   .sp-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px; }
   .sp-intro { padding: 40px 20px 24px; }
