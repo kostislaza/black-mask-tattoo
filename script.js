@@ -74,6 +74,7 @@ const i18nEn = {
   nav_about: 'Behind the Mask',
   nav_artists: 'Our Artists',
   nav_styles: 'Choose Your Style',
+  nav_merch: 'Merch',
   nav_faq: 'FAQ',
   nav_contact: 'Contact',
   artist_kostis_bio: 'A distinction graduate of the School of Fine Arts at Aristotle University of Thessaloniki with a master’s degree in Printmaking, he specialises in the art of tattooing with 6+ years of experience.',
