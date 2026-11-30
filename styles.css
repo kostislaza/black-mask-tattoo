@@ -835,3 +835,10 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 /* ── ABOUT: πρώτη πρόταση σε δική της παράγραφο, «Black Mask Tattoo Studio» σε μία γραμμή (30/11) ── */
 .about-lead { display: block; margin-bottom: 0.6em; }
 .about p strong { white-space: nowrap; }
+
+/* ── ABOUT: ίδιο ύψος με την πρώτη οθόνη, ώστε να μη φαίνεται από κάτω η επόμενη ενότητα (30/11) ── */
+.about { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.about > p { width: 100%; }
+@media (max-width: 768px) {
+  .about { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px - env(safe-area-inset-bottom)); }
+}
