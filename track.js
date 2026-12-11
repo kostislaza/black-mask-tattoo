@@ -1,7 +1,9 @@
-/* Black Mask – μέτρηση επαφών (κλήση, WhatsApp) για Google Ads.
-   Μετατροπές: "Site - Click Call", "Site - Click WhatsApp" (λογ. 840-577-9745). */
+/* Black Mask – μέτρηση επαφών (κλήση, WhatsApp) για Google Ads + επισκέψεις (Google Analytics 4).
+   Μετατροπές: "Site - Click Call", "Site - Click WhatsApp" (λογ. 840-577-9745).
+   GA4: ιδιοκτησία blackmasktattoo.gr, ροή "Black Mask site" (11/12/2026). */
 (function () {
   var ADS_ID = 'AW-11255012235';
+  var GA_ID = 'G-YWL3HVDF6J';
   var LABELS = {
     call: 'OvupCNrwrcEdEIu35_Yp',      // Site - Click Call
     whatsapp: '3zNJCN3wrcEdEIu35_Yp',  // Site - Click WhatsApp
@@ -37,6 +39,8 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', ADS_ID);
+    // GA4: ίδια ετικέτα Google, ίδια συγκατάθεση cookies (analytics_storage).
+    if (GA_ID) gtag('config', GA_ID);
   }
 
   function track(kind) {
