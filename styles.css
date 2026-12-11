@@ -803,7 +803,7 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 .sp-addr { font-size: 0.78rem !important; color: var(--dim) !important; }
 .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,0.97); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .lightbox[hidden] { display: none; }
-.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); width: auto; height: auto; object-fit: contain; }
 .lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 2; background: none; border: 0; color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
 .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 52px; height: 72px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .lb-nav svg { width: 34px; height: 34px; stroke: #fff; stroke-width: 1.6; fill: none; filter: drop-shadow(0 0 3px rgba(0,0,0,0.6)); transition: transform 0.2s; }
