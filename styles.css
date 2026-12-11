@@ -878,3 +878,17 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 @media (max-width: 768px) {
   .to-top { right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
+
+/* ── ΣΕΛΙΔΕΣ ΣΤΥΛ ΤΑΤΟΥΑΖ: μαύρο φόντο, άσπρα γράμματα (11/12) ── */
+body.sp-dark { background: #0b0b0b; color: #f2f2f2; }
+.sp-dark .sp-top { background: rgba(11,11,11,0.95); border-bottom-color: #222; }
+.sp-dark .sp-back { color: #f2f2f2; }
+.sp-dark .sp-back:hover { color: var(--red); }
+.sp-dark .sp-intro h1 { color: #fff; }
+.sp-dark .sp-intro p { color: #d6d6d6; }
+.sp-dark .sp-gallery .work { background: #1a1a1a; }
+.sp-dark .sp-cta p { color: #cfcfcf; }
+.sp-dark .sp-addr { color: #9a9a9a !important; }
+.sp-dark .sp-btn-wa { border-color: #f2f2f2; color: #f2f2f2; }
+.sp-dark footer { border-top-color: #222; }
+.sp-dark footer span, .sp-dark footer a { color: #9a9a9a; }
