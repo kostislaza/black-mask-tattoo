@@ -736,11 +736,12 @@ footer a:hover { color: var(--red); }
 /* ── CONTACT BAR (κινητό) ── */
 .contact-bar { display: none; }
 @media (max-width: 768px) {
-  .contact-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--black); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.25); }
-  .contact-bar-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 4px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none; }
+  .contact-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--black); padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); gap: 7px; }
+  .contact-bar-btn { flex: 1 1 0; min-width: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 9px; height: 50px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 15px; letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; }
+  .contact-bar-btn span { margin-right: -1.6px; }
   .contact-bar-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .contact-bar-call { background: #1f8f4e; border: 1px solid #1f8f4e; }
-  .contact-bar-wa { background: transparent; border: 1px solid var(--white); }
+  .contact-bar-wa { background: #f2f2f2; color: #111; border-radius: 12px 0 0 16px; }
+  .contact-bar-call { background: #1f8f4e; color: var(--white); border-radius: 0 12px 16px 0; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 
@@ -755,6 +756,10 @@ footer a:hover { color: var(--red); }
 /* Κινητό: λεπτή λωρίδα ακριβώς πάνω από τη μπάρα Κλήση/WhatsApp – δεν την κρύβει */
 @media (max-width: 768px) {
   .consent-banner { left: 0; right: 0; max-width: none; border-radius: 0; border: 0; border-bottom: 1px solid #333; box-shadow: none; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 6px 8px 6px 12px; }
+}
+/* Όσο φαίνονται τα cookies, το βελάκι ανεβαίνει για να μην κρύβεται */
+@media (max-width: 768px) and (min-height: 640px) {
+  body:has(.consent-banner:not([hidden])) .hero > .hero-arrow { bottom: 66px; }
 }
 
 /* Κινητό: η αρχική οθόνη τελειώνει πάνω από τη μπάρα Κλήση/WhatsApp, ώστε το βελάκι να φαίνεται */
@@ -925,3 +930,20 @@ footer .foot-lines .foot-addr { white-space: nowrap; font-size: inherit; letter-
 /* ── REFRESH (τράβηγμα προς τα κάτω): το μαύρο συνεχίζει πάνω από το gradient της αρχικής (29/12) ── */
 body:not(.style-page) { background: #141414; }
 .page { background: #fff; }
+
+/* ── ΑΠΟ ΤΟ ΕΙΚΟΝΙΔΙΟ: το βελάκι ακριβώς πάνω από τη μπάρα. Το iPhone δίνει μικρότερο vh, γι' αυτό το --bar-top μετριέται στο index.html (29/12) ── */
+@media (display-mode: standalone) and (max-width: 768px) {
+  .hero { height: var(--bar-top, calc(100lvh - 64px)); }
+  .about { min-height: var(--bar-top, calc(100lvh - 64px)); }
+}
+/* ── ΜΟΝΟ iPhone από το εικονίδιο: τα κουμπιά κατεβαίνουν ως κάτω και ακολουθούν την καμπύλη της κάσας (29/12) ── */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) and (max-width: 768px) {
+    .contact-bar { --case: clamp(16px, calc(env(safe-area-inset-bottom, 0px) * 1.53), 52px); padding: 8px 6px 6px; }
+    .contact-bar-wa { border-radius: 12px 0 0 0; -webkit-clip-path: inset(-14px 0 0 0 round 0 0 0 var(--case)); clip-path: inset(-14px 0 0 0 round 0 0 0 var(--case)); }
+    .contact-bar-call { border-radius: 0 12px 0 0; -webkit-clip-path: inset(-14px 0 0 0 round 0 0 var(--case) 0); clip-path: inset(-14px 0 0 0 round 0 0 var(--case) 0); }
+    body { padding-bottom: 64px; }
+    .consent-banner { bottom: 64px; }
+    .to-top { bottom: 76px; }
+  }
+}
