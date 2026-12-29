@@ -938,13 +938,3 @@ body:not(.style-page) { background: #141414; }
   .hero { height: var(--bar-top, calc(100lvh - 64px)); }
   .about { min-height: var(--bar-top, calc(100lvh - 64px)); }
 }
-/* ── ΜΟΝΟ iPhone από το εικονίδιο: τα κουμπιά κατεβαίνουν ως κάτω και ακολουθούν την καμπύλη της κάσας (29/12) ── */
-/* Η κλάση ios-app μπαίνει στο <head> από το navigator.standalone (το @supports δεν έπιανε στο iPhone) */
-@media (max-width: 768px) {
-  .ios-app .contact-bar { --case: clamp(16px, calc(env(safe-area-inset-bottom, 0px) * 1.53), 52px); padding: 8px 6px 6px; }
-  .ios-app .contact-bar-wa { border-radius: 12px 0 0 0; -webkit-clip-path: inset(-14px 0 0 0 round 0 0 0 var(--case)); clip-path: inset(-14px 0 0 0 round 0 0 0 var(--case)); }
-  .ios-app .contact-bar-call { border-radius: 0 12px 0 0; -webkit-clip-path: inset(-14px 0 0 0 round 0 0 var(--case) 0); clip-path: inset(-14px 0 0 0 round 0 0 var(--case) 0); }
-  .ios-app body { padding-bottom: 64px; }
-  .ios-app .consent-banner { bottom: 64px; }
-  .ios-app .to-top { bottom: 76px; }
-}
