@@ -947,3 +947,7 @@ html[lang="en"] .about p,
 html[lang="en"] .section-intro,
 html[lang="en"] .artists .artist-bio,
 html[lang="en"] .hero-slogan { font-family: serif; }
+
+/* Lightbox: το ζουμ γίνεται μόνο στη φωτογραφία (lightbox.js), όχι σε όλη τη σελίδα (30/12) */
+.lightbox { touch-action: none; overscroll-behavior: contain; }
+.lightbox img { transform-origin: center center; will-change: transform; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
