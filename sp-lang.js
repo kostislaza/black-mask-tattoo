@@ -1,3 +1,14 @@
+/* Οι σελίδες στυλ ανοίγουν πάντα από την αρχή (το Safari/iPhone κρατούσε τη θέση κύλισης της αρχικής) */
+(function () {
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (nav.type === 'back_forward' || location.hash) return;
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  function top() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  top();
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) top(); });
+})();
+
 /* Αγγλικά στις σελίδες στυλ/merch όταν ο επισκέπτης έχει διαλέξει English στην αρχική (localStorage bm_lang) */
 (function () {
   var lang = 'el';
