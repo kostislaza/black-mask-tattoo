@@ -905,3 +905,14 @@ footer .foot-lines .foot-addr { white-space: nowrap; font-size: inherit; letter-
 /* ── ΜΕΝΟΥ: λογότυπο πάνω από τα links, οδηγεί στην αρχή (12/12) ── */
 .site-menu a.menu-logo { display: block; line-height: 0; letter-spacing: 0; margin-bottom: 4px; }
 .site-menu a.menu-logo img { width: 80px; height: auto; display: block; }
+
+/* ── ΑΝΟΙΓΜΑ ΑΠΟ ΤΟ ΕΙΚΟΝΙΔΙΟ (οθόνη Αφετηρίας): το μαύρο φτάνει πίσω από την ώρα/μπαταρία (29/12) ── */
+@media (display-mode: standalone) {
+  html { background: #141414; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #141414; z-index: 390; }
+  .menu-btn { top: calc(18px + env(safe-area-inset-top, 0px)); }
+  #lang-toggle { top: calc(20px + env(safe-area-inset-top, 0px)); }
+  body.style-page { padding-top: env(safe-area-inset-top, 0px); }
+  .style-page .sp-top { top: env(safe-area-inset-top, 0px); }
+  .lightbox { top: env(safe-area-inset-top, 0px); }
+}
