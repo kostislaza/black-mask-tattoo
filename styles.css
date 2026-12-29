@@ -921,3 +921,7 @@ footer .foot-lines .foot-addr { white-space: nowrap; font-size: inherit; letter-
 @media (display-mode: standalone) and (max-width: 768px) {
   .hero { height: calc(100vh - 64px); height: calc(100lvh - 64px - env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ── REFRESH (τράβηγμα προς τα κάτω): το μαύρο συνεχίζει πάνω από το gradient της αρχικής (29/12) ── */
+body:not(.style-page) { background: #141414; }
+.page { background: #fff; }
