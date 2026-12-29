@@ -110,7 +110,8 @@ const i18nEn = {
   bar_call: 'Call',
   consent_text: 'We use Google cookies for ad measurement.',
   consent_no: 'No',
-  consent_yes: 'Accept'
+  consent_yes: 'Accept',
+  foot_addr: '21 Ampelokypon St., Peraia, Thessaloniki 570 19'
 };
 
 function toggleMenu() {
@@ -133,31 +134,40 @@ function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMe
 
 // Άνοιγμα σελίδων στυλ/merch από την αρχή: η αρχική πάει στην κορυφή (κρυμμένα) πριν φύγει,
 // ώστε ο browser του κινητού (iPhone/Opera) να μη μεταφέρει τη θέση κύλισης στη νέα σελίδα.
+// Στο «πίσω» επιστρέφει πάντα στην κάρτα που πατήθηκε (όχι σε pixel, που μετακινούνται).
 (function () {
-  var savedY = null;
+  try { history.scrollRestoration = 'manual'; } catch (err) {}
+  var root = document.documentElement;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.style-card[href], a.merch-card[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     e.preventDefault();
-    savedY = window.pageYOffset;
-    try { sessionStorage.setItem('bm_home_y', String(savedY)); } catch (err) {}
-    var b = document.body;
-    b.style.transition = 'opacity .12s';
-    b.style.opacity = '0';
+    try { sessionStorage.setItem('bm_home_card', a.getAttribute('href')); } catch (err) {}
+    document.body.style.transition = 'opacity .12s';
+    document.body.style.opacity = '0';
     setTimeout(function () {
-      document.documentElement.style.scrollBehavior = 'auto';
+      root.style.scrollBehavior = 'auto';
       window.scrollTo(0, 0);
       location.href = a.href;
     }, 120);
   });
-  window.addEventListener('pageshow', function () {
-    var y = null;
-    try { y = sessionStorage.getItem('bm_home_y'); sessionStorage.removeItem('bm_home_y'); } catch (err) {}
-    if (document.body.style.opacity === '0' || y !== null) {
-      document.documentElement.style.scrollBehavior = 'auto';
-      if (y !== null) window.scrollTo(0, parseInt(y, 10) || 0);
-      document.body.style.opacity = '';
-      document.documentElement.style.scrollBehavior = '';
+  function backToCard() {
+    var href = null;
+    try { href = sessionStorage.getItem('bm_home_card'); } catch (err) {}
+    document.body.style.opacity = '';
+    if (!href) return;
+    var card = document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
+    if (!card) return;
+    var stop = false;
+    function go() {
+      if (stop) return;
+      root.style.scrollBehavior = 'auto';
+      card.scrollIntoView({ block: 'center' });
+      root.style.scrollBehavior = '';
     }
-  });
+    ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function () { stop = true; }, { passive: true, once: true }); });
+    go(); setTimeout(go, 100); setTimeout(go, 400); setTimeout(go, 900);
+    setTimeout(function () { try { sessionStorage.removeItem('bm_home_card'); } catch (err) {} }, 1000);
+  }
+  window.addEventListener('pageshow', backToCard);
 })();
