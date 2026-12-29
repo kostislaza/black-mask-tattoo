@@ -1,12 +1,16 @@
-/* Οι σελίδες στυλ ανοίγουν πάντα από την αρχή (το Safari/iPhone κρατούσε τη θέση κύλισης της αρχικής) */
+/* Οι σελίδες στυλ ανοίγουν πάντα από την αρχή, όποια κι αν ήταν η θέση στην αρχική (iPhone/Opera κρατούσαν την κύλιση) */
 (function () {
-  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-  if (nav.type === 'back_forward' || location.hash) return;
+  if (location.hash) return;
   try { history.scrollRestoration = 'manual'; } catch (e) {}
-  function top() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
-  top();
-  window.addEventListener('load', top);
-  window.addEventListener('pageshow', function (e) { if (!e.persisted) top(); });
+  var root = document.documentElement, stop = false, t0 = Date.now();
+  root.style.scrollBehavior = 'auto';
+  function top() { if (!stop && (window.pageYOffset || root.scrollTop)) { window.scrollTo(0, 0); root.scrollTop = 0; document.body && (document.body.scrollTop = 0); } }
+  function user() { stop = true; }
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, user, { passive: true, once: true }); });
+  (function loop() { top(); if (!stop && Date.now() - t0 < 2500) requestAnimationFrame(loop); })();
+  document.addEventListener('DOMContentLoaded', top);
+  window.addEventListener('load', function () { top(); setTimeout(top, 50); setTimeout(top, 300); });
+  window.addEventListener('pageshow', function () { stop = false; t0 = Date.now(); top(); setTimeout(top, 50); });
 })();
 
 /* Αγγλικά στις σελίδες στυλ/merch όταν ο επισκέπτης έχει διαλέξει English στην αρχική (localStorage bm_lang) */
