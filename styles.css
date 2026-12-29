@@ -912,10 +912,12 @@ footer .foot-lines .foot-addr { white-space: nowrap; font-size: inherit; letter-
   html { background: #141414; scroll-padding-top: env(safe-area-inset-top, 0px); }
   /* Πραγματικό στοιχείο: το iOS 26 αγνοεί τα ::before και βάζει δικό του θόλωμα */
   .status-strip { display: block; position: fixed; top: 0; left: 0; right: 0; width: 100%; height: max(12px, env(safe-area-inset-top, 0px)); background-color: #141414; z-index: 390; }
-  .hero { height: 100vh; height: 100lvh; }
   .menu-btn { top: calc(18px + env(safe-area-inset-top, 0px)); }
   #lang-toggle { top: calc(20px + env(safe-area-inset-top, 0px)); }
   body.style-page { padding-top: env(safe-area-inset-top, 0px); }
   .style-page .sp-top { top: env(safe-area-inset-top, 0px); }
   .lightbox { top: env(safe-area-inset-top, 0px); }
+}
+@media (display-mode: standalone) and (max-width: 768px) {
+  .hero { height: calc(100vh - 64px); height: calc(100lvh - 64px - env(safe-area-inset-bottom, 0px)); }
 }
