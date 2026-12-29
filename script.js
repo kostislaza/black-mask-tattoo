@@ -155,10 +155,11 @@ function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMe
     var href = null, body = document.body;
     try { href = sessionStorage.getItem('bm_home_card'); } catch (err) {}
     var card = href && document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
-    if (!card) { body.style.opacity = ''; return; }
+    if (!card) { body.style.opacity = ''; root.classList.remove('bm-returning'); return; }
     // Μένει κρυφή μέχρι να σταθεροποιηθεί στη σωστή κάρτα, και εμφανίζεται μία φορά (χωρίς πηδήματα).
     body.style.transition = 'none';
     body.style.opacity = '0';
+    root.classList.remove('bm-returning');
     root.style.scrollBehavior = 'auto';
     var t0 = Date.now();
     (function step() {
