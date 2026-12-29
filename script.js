@@ -130,3 +130,34 @@ function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMe
   try { saved = localStorage.getItem('bm_lang') || 'el'; } catch (e) {}
   if (saved === 'en' && currentLang !== 'en') toggleLang();
 })();
+
+// Άνοιγμα σελίδων στυλ/merch από την αρχή: η αρχική πάει στην κορυφή (κρυμμένα) πριν φύγει,
+// ώστε ο browser του κινητού (iPhone/Opera) να μη μεταφέρει τη θέση κύλισης στη νέα σελίδα.
+(function () {
+  var savedY = null;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.style-card[href], a.merch-card[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    e.preventDefault();
+    savedY = window.pageYOffset;
+    try { sessionStorage.setItem('bm_home_y', String(savedY)); } catch (err) {}
+    var b = document.body;
+    b.style.transition = 'opacity .12s';
+    b.style.opacity = '0';
+    setTimeout(function () {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      location.href = a.href;
+    }, 120);
+  });
+  window.addEventListener('pageshow', function () {
+    var y = null;
+    try { y = sessionStorage.getItem('bm_home_y'); sessionStorage.removeItem('bm_home_y'); } catch (err) {}
+    if (document.body.style.opacity === '0' || y !== null) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      if (y !== null) window.scrollTo(0, parseInt(y, 10) || 0);
+      document.body.style.opacity = '';
+      document.documentElement.style.scrollBehavior = '';
+    }
+  });
+})();
