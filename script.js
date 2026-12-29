@@ -2,6 +2,7 @@ let currentLang = 'el';
 
 function toggleLang() {
   currentLang = currentLang === 'el' ? 'en' : 'el';
+  try { localStorage.setItem('bm_lang', currentLang); } catch (e) {}
   applyLang(currentLang);
   const flag = document.getElementById('lang-flag');
   if (currentLang === 'en') {
@@ -121,3 +122,11 @@ function toggleMenu() {
   document.body.style.overflow = open ? 'hidden' : '';
 }
 function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMenu(); }
+
+
+// Θυμάται την επιλογή γλώσσας (και για τις σελίδες στυλ/merch)
+(function () {
+  var saved = 'el';
+  try { saved = localStorage.getItem('bm_lang') || 'el'; } catch (e) {}
+  if (saved === 'en' && currentLang !== 'en') toggleLang();
+})();
