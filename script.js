@@ -152,22 +152,24 @@ function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMe
     }, 120);
   });
   function backToCard() {
-    var href = null;
+    var href = null, body = document.body;
     try { href = sessionStorage.getItem('bm_home_card'); } catch (err) {}
-    document.body.style.opacity = '';
-    if (!href) return;
-    var card = document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
-    if (!card) return;
-    var stop = false;
-    function go() {
-      if (stop) return;
-      root.style.scrollBehavior = 'auto';
+    var card = href && document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
+    if (!card) { body.style.opacity = ''; return; }
+    // Μένει κρυφή μέχρι να σταθεροποιηθεί στη σωστή κάρτα, και εμφανίζεται μία φορά (χωρίς πηδήματα).
+    body.style.transition = 'none';
+    body.style.opacity = '0';
+    root.style.scrollBehavior = 'auto';
+    var t0 = Date.now();
+    (function step() {
       card.scrollIntoView({ block: 'center' });
+      var t = Date.now() - t0;
+      if (t < 350 || (document.readyState !== 'complete' && t < 1200)) { requestAnimationFrame(step); return; }
       root.style.scrollBehavior = '';
-    }
-    ['touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function () { stop = true; }, { passive: true, once: true }); });
-    go(); setTimeout(go, 100); setTimeout(go, 400); setTimeout(go, 900);
-    setTimeout(function () { try { sessionStorage.removeItem('bm_home_card'); } catch (err) {} }, 1000);
+      body.style.transition = 'opacity .15s';
+      body.style.opacity = '';
+      try { sessionStorage.removeItem('bm_home_card'); } catch (err) {}
+    })();
   }
   window.addEventListener('pageshow', backToCard);
 })();
