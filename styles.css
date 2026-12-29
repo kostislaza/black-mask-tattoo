@@ -938,3 +938,12 @@ body:not(.style-page) { background: #141414; }
   .hero { height: var(--bar-top, calc(100lvh - 64px)); }
   .about { min-height: var(--bar-top, calc(100lvh - 64px)); }
 }
+
+/* Αγγλικά: η Cormorant Garamond φορτώνεται μόνο σε πολύ λεπτό italic (300) και δεν έχει ελληνικά,
+   οπότε τα ελληνικά βγαίνουν με την κανονική serif του κινητού. Στα αγγλικά χρησιμοποιούμε την ίδια serif,
+   ώστε να διαβάζονται το ίδιο εύκολα με τα ελληνικά (30/12). */
+html[lang="en"] .sp-intro p,
+html[lang="en"] .about p,
+html[lang="en"] .section-intro,
+html[lang="en"] .artists .artist-bio,
+html[lang="en"] .hero-slogan { font-family: serif; }
