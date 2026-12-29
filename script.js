@@ -151,26 +151,40 @@ function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMe
       location.href = a.href;
     }, 120);
   });
-  function backToCard() {
-    var href = null, body = document.body;
+  // Πού πρέπει να σταθεί η σελίδα: (1) ανανέωση → εκεί που ήταν, (2) πίσω από φάκελο → η κάρτα, (3) #ενότητα → η ενότητα.
+  function restore(e) {
+    var body = document.body, st = window.__bmRestore || {}, href = null;
+    window.__bmRestore = null;
     try { href = sessionStorage.getItem('bm_home_card'); } catch (err) {}
-    var card = href && document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
-    if (!card) { body.style.opacity = ''; root.classList.remove('bm-returning'); return; }
-    // Μένει κρυφή μέχρι να σταθεροποιηθεί στη σωστή κάρτα, και εμφανίζεται μία φορά (χωρίς πηδήματα).
+    var target = null, y = null, block = 'center';
+    if (st.y != null && !(e && e.persisted)) y = parseInt(st.y, 10) || 0;
+    else if (href) target = document.querySelector('a.style-card[href="' + href + '"], a.merch-card[href="' + href + '"]');
+    if (y === null && !target && st.hash && st.hash.length > 1) {
+      try { target = document.querySelector(st.hash); block = 'start'; } catch (err) {}
+    }
+    if (y === null && !target) { body.style.opacity = ''; root.classList.remove('bm-returning'); try { sessionStorage.removeItem('bm_home_card'); } catch (err) {} return; }
     body.style.transition = 'none';
     body.style.opacity = '0';
     root.classList.remove('bm-returning');
     root.style.scrollBehavior = 'auto';
     var t0 = Date.now();
     (function step() {
-      card.scrollIntoView({ block: 'center' });
+      if (y !== null) window.scrollTo(0, y); else target.scrollIntoView({ block: block });
       var t = Date.now() - t0;
-      if (t < 350 || (document.readyState !== 'complete' && t < 1200)) { requestAnimationFrame(step); return; }
+      if (t < 350 || (document.readyState !== 'complete' && t < 1500)) { requestAnimationFrame(step); return; }
       root.style.scrollBehavior = '';
       body.style.transition = 'opacity .15s';
       body.style.opacity = '';
       try { sessionStorage.removeItem('bm_home_card'); } catch (err) {}
     })();
   }
-  window.addEventListener('pageshow', backToCard);
+  window.addEventListener('pageshow', restore);
+  // Κρατάει τη θέση για την ανανέωση (pull-to-refresh)
+  window.addEventListener('pagehide', function () {
+    try { if (!sessionStorage.getItem('bm_home_card')) sessionStorage.setItem('bm_home_y', String(window.pageYOffset)); } catch (err) {}
+  });
+  // Τα κλικ στο μενού/βελάκια δεν αφήνουν #ενότητα στη διεύθυνση (αλλιώς η ανανέωση πηδάει εκεί)
+  window.addEventListener('hashchange', function () {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  });
 })();

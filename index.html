@@ -2,7 +2,11 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8" />
-  <script>try{if(sessionStorage.getItem("bm_home_card"))document.documentElement.classList.add("bm-returning")}catch(e){}</script>
+  <script>/* Επιστροφή/ανανέωση χωρίς πηδήματα: η σελίδα μένει κρυφή μέχρι να σταθεί στη σωστή θέση */
+  (function(){var r=document.documentElement,h=location.hash,n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{},c=null,y=null;
+  try{history.scrollRestoration="manual"}catch(e){}
+  try{c=sessionStorage.getItem("bm_home_card");if(n.type==="reload")y=sessionStorage.getItem("bm_home_y");sessionStorage.removeItem("bm_home_y")}catch(e){}
+  if(c||y!==null||h){r.classList.add("bm-returning");window.__bmRestore={card:c,y:y,hash:h};if(h)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}})();</script>
   <style>.bm-returning body{opacity:0}</style>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -293,7 +297,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
   <script>
   /* Από το εικονίδιο: πραγματικό ύψος ως τη μπάρα Κλήση/WhatsApp */
   (function () {
