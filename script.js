@@ -123,6 +123,10 @@ function toggleMenu() {
   document.body.style.overflow = open ? 'hidden' : '';
 }
 function closeMenu() { if (get('site-menu').classList.contains('open')) toggleMenu(); }
+// Escape κλείνει το μενού (υπολογιστής)
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Escape' || e.key === 'Esc') && get('site-menu').classList.contains('open')) { closeMenu(); get('menu-toggle').focus(); }
+});
 
 
 // Θυμάται την επιλογή γλώσσας (και για τις σελίδες στυλ/merch)
