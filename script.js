@@ -29,11 +29,11 @@ const translations = {
   },
   en: {
     about_title: 'Behind the Mask',
-    about_text: '<span class="about-lead">Behind the mask are artists with certified training and years of experience in the art of tattooing.</span><strong>Black Mask Tattoo Studio</strong> in Peraia, Thessaloniki, rated 5★ from 150+ Google reviews, stands out for its professionalism and attention to detail. We help you find the design that suits you and work on it with you from the first sketch to the final result, in a friendly and relaxed setting. If you love tattoos, we invite you to live the ultimate tattoo experience.',
+    about_text: '<span class="about-lead">Behind the mask are artists with certified training and years of experience in the art of tattooing.</span><strong>Black Mask Tattoo Studio</strong> in Perea (Peraia), Thessaloniki, rated 5★ from 150+ Google reviews, stands out for its professionalism and attention to detail. We help you find the design that suits you and work on it with you from the first sketch to the final result, in a friendly and relaxed setting. If you love tattoos, we invite you to live the ultimate tattoo experience.',
     gallery_title: 'Our Artists',
     phone_label: 'Phone',
     address_label: 'Address',
-    address_text: '21 Ampelokypon St., 1st Floor, Peraia 570 19',
+    address_text: '21 Ampelokypon St., 1st Floor, Perea (Peraia) 570 19',
     hours_label: 'Hours',
     hour_time: '09:00–21:00',
     mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday',
@@ -60,7 +60,7 @@ function applyLang(lang) {
   get('day-sat').textContent = t.sat;
   get('day-sun').textContent = t.sun;
   document.querySelectorAll('.hour-time').forEach(el => el.textContent = t.hour_time);
-  get('hero-title').textContent = lang === 'en' ? 'Tattoo Studio in Peraia, Thessaloniki' : 'Tattoo Studio στην Περαία Θεσσαλονίκης';
+  get('hero-title').textContent = lang === 'en' ? 'Tattoo Studio in Perea (Peraia), Thessaloniki' : 'Tattoo Studio στην Περαία Θεσσαλονίκης';
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
@@ -98,7 +98,7 @@ const i18nEn = {
   faq_q3: 'Are you open on Sundays?',
   faq_a3: 'Yes. We are open every day, including Sunday, 09:00–21:00, by appointment.',
   faq_q4: 'Where is the studio?',
-  faq_a4: '21 Ampelokipon St., 1st floor, Peraia, Thessaloniki 570 19. We welcome clients from all over Thessaloniki, as well as visitors from abroad.',
+  faq_a4: '21 Ampelokipon St., 1st floor, Perea (Peraia), Thessaloniki 570 19. We welcome clients from all over Thessaloniki, as well as visitors from abroad.',
   faq_q5: 'Can you design my own tattoo?',
   faq_a5: 'Yes. We can create a design from scratch for you or adapt a design you already like, depending on what you want.',
   faq_q6: 'What do I do after my tattoo?',
@@ -111,7 +111,7 @@ const i18nEn = {
   consent_text: 'We use Google cookies for ad measurement.',
   consent_no: 'No',
   consent_yes: 'Accept',
-  foot_addr: '21 Ampelokypon St., Peraia, Thessaloniki 570 19'
+  foot_addr: '21 Ampelokypon St., Perea (Peraia), Thessaloniki 570 19'
 };
 
 function toggleMenu() {
