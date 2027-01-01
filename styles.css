@@ -767,6 +767,8 @@ footer a:hover { color: var(--red); }
 /* Κινητό: η αρχική οθόνη τελειώνει πάνω από τη μπάρα Κλήση/WhatsApp, ώστε το βελάκι να φαίνεται */
 @media (max-width: 768px) {
   .hero { height: calc(100vh - 64px); height: calc(100svh - 64px - env(safe-area-inset-bottom)); }
+  /* Σταθερό ύψος (μετριέται στο index.html): όταν κρύβεται/εμφανίζεται η μπάρα του browser (Opera/Chrome iPhone) η σελίδα δεν πηδάει (2/1/2027) */
+  .has-first-h .hero { height: var(--first-h); }
 }
 
 /* ── CHOOSE YOUR STYLE: φωτογραφία στο φόντο, λευκά γράμματα ── */
@@ -851,6 +853,7 @@ a.style-card:focus-visible { outline: 2px solid var(--black); outline-offset: 3p
 .about > p { width: 100%; }
 @media (max-width: 768px) {
   .about { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px - env(safe-area-inset-bottom)); }
+  .has-first-h .about { min-height: var(--first-h); }
 }
 
 /* ── ABOUT: βελάκι προς τα κάτω όπως στην πρώτη οθόνη (30/11) ── */

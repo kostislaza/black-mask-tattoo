@@ -97,7 +97,7 @@
   }
   </script>
   <script src="track.js?v=3"></script>
-  <link rel="stylesheet" href="styles.css?v=46" />
+  <link rel="stylesheet" href="styles.css?v=47" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -299,6 +299,24 @@
   </div>
 
   <script src="script.js?v=32"></script>
+  <script>
+  /* Μέσα στον browser: το ύψος των δύο πρώτων ενοτήτων μετριέται μία φορά και κλειδώνει,
+     ώστε να μην πηδάει η σελίδα όταν κρύβεται/εμφανίζεται η μπάρα του browser. Ξαναμετριέται μόνο στην περιστροφή. */
+  (function () {
+    var bar = document.querySelector('.contact-bar'), r = document.documentElement, w = 0;
+    if (!bar || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+    function lock() {
+      w = window.innerWidth;
+      var t = Math.round(bar.getBoundingClientRect().top);
+      if (getComputedStyle(bar).display !== 'none' && t > 300) {
+        r.style.setProperty('--first-h', t + 'px'); r.classList.add('has-first-h');
+      } else { r.classList.remove('has-first-h'); r.style.removeProperty('--first-h'); }
+    }
+    lock();
+    window.addEventListener('load', function () { if (window.scrollY < 2) lock(); });
+    window.addEventListener('resize', function () { if (window.innerWidth !== w) { lock(); setTimeout(lock, 300); } });
+  })();
+  </script>
   <script>
   /* Από το εικονίδιο: πραγματικό ύψος ως τη μπάρα Κλήση/WhatsApp */
   (function () {
