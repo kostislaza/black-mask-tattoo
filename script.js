@@ -29,7 +29,7 @@ const translations = {
   },
   en: {
     about_title: 'Behind the Mask',
-    about_text: '<span class="about-lead">Behind the mask are artists with certified training and years of experience in the art of tattooing.</span><strong class="about-line">Black Mask Tattoo Studio</strong> in Perea, Thessaloniki, rated 5★ from 150+ Google reviews, stands out for its professionalism and attention to detail. We help you find the design that suits you and work on it with you from the first sketch to the final result, in a friendly and relaxed setting. If you love tattoos, we invite you to live <span class="about-line">the ultimate tattoo experience.</span>',
+    about_text: '<span class="about-lead">Behind the mask are artists with certified training and years of experience in the art of tattooing.</span><strong class="about-line">Black Mask Tattoo Studio</strong> in Perea, Thessaloniki, rated 5★ from 150+ Google reviews, stands out for its professionalism and attention to detail. We help you find the design that suits you and work on it with you from the first sketch to the final result, in a friendly and relaxed setting. If you love tattoos, <span class="about-keep">we invite you to live</span> <span class="about-line about-slogan">The Ultimate Tattoo Experience</span>',
     gallery_title: 'Our Artists',
     phone_label: 'Phone',
     address_label: 'Address',
